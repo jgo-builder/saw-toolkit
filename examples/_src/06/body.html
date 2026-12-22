@@ -1,0 +1,20 @@
+<div id=filterbar role=region aria-label="Search and filter">
+ <div class=grow><label for=q class=sr>Search</label><input id=q type=search placeholder="Search item, code or note" autocomplete=off></div>
+ <span class=muted style="font-weight:700">Type</span>
+ <button type=button class=chip data-ty="All" aria-pressed=true>All</button><button type=button class=chip data-ty="Add" aria-pressed=false>Add</button><button type=button class=chip data-ty="Change" aria-pressed=false>Change</button><button type=button class=chip data-ty="Discontinue" aria-pressed=false>Discontinue</button>
+ <span class=fcount id=fCount aria-live=polite></span>
+</div>
+<section id=codes data-t="Change briefing"><h1>Billing-code change briefing</h1><p class=desc>Upcoming code changes for the supply and service list, effective Jan 1, 2027.</p>
+ <div class=keyfind><b class=t>Key finding</b><p id=keyTxt></p></div>
+ <div class=chips3 id=chips></div>
+ <div class="card toc"><h3 style="margin:0">Contents</h3><ol><li><a href="#s1">How to read this table</a></li><li><a href="#s2">Change table</a></li><li><a href="#s3">Action checklist</a></li><li><a href="#s4">Glossary</a></li><li><a href="#s5">Method, open questions and sources</a></li></ol><span class=sp style="flex:1"></span><button type=button class="sm noprint" id=expAll>Expand all</button><button type=button class="sm noprint" id=colAll>Collapse all</button></div>
+ <details class=sec id=s1 open><summary><h2>1 · How to read this table</h2></summary><div class=in><div class=read>
+  <div><b>Type</b><br>Add is new, Change replaces an old code or unit, Discontinue ends a code.</div>
+  <div><b>New code and units</b><br>What to use from the effective date. Hover a code for its meaning.</div>
+  <div><b>Old code and units</b><br>What it replaces. Blank for adds.</div>
+  <div><b>Why it is here</b><br>The reason the row is on this list.</div></div></div></details>
+ <details class=sec id=s2 open><summary><h2>2 · Change table</h2></summary><div class=in><div class=row style="justify-content:flex-end;gap:8px"><button type=button class=sm id=copyCodes>Copy new codes</button><button type=button class=sm data-csv=tC data-name=code-changes>Export CSV</button></div><div class=tw><table id=tC></table></div></div></details>
+ <details class=sec id=s3 open><summary><h2>3 · Action checklist</h2></summary><div class=in><div id=ckl></div><button type=button class=sm id=ckClear>Clear checkmarks</button></div></details>
+ <details class=sec id=s4 open><summary><h2>4 · Glossary</h2></summary><div class=in><dl class=gl id=gl4></dl><p class=muted>The full glossary is also in <a href="#h-gl">Help &amp; Guide A–Z</a>.</p></div></details>
+ <details class=sec id=s5 open><summary><h2>5 · Method, open questions and sources</h2></summary><div class=in><h3>Method and limits</h3><ul><li>Every code follows the SMP-0000 pattern.</li><li>Rows were picked to show each type of change, not to be complete.</li><li>Units are examples only; they are not payer rules.</li></ul><h3>Open questions</h3><ul><li>Do any open orders use a code that is discontinued on Jan 1?</li><li>Who updates the price list for the three unit changes?</li></ul><h3>Sources</h3><ol><li>Code update list, Nov 2026</li><li>Supply catalog, Oct 2026</li></ol></div></details>
+</section>

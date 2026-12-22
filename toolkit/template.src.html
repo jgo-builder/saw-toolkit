@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · {{ORG}}</title>
+<!-- SAW conformance, using the SFWA spec's meta tags (iamsingle.app/docs). Level 1 = self-contained; 2 = portable; 3 = self-saving. -->
+<meta name="sfwa:level" content="{{LEVEL}}">
+<meta name="sfwa:version" content="{{VERSION}}">
+<meta name="sfwa:license" content="GPL-3.0-or-later">
+<meta name="sfwa:source" content="">
+<meta name="sfwa:network" content="none">
+<style>
+/*@BASE*/
+/*@TABLES*/
+/*@POPUPS*/
+/*@PRINT*/
+</style>
+</head>
+<body data-app="{{TITLE}}">
+<!--@HEADER-->
+<main>
+  <section id="home" data-t="Home">
+    <div class="banner">SAW template, fake data only. Replace this banner with the page's one-line purpose.</div>
+    <div class="kpis">
+      <div class="kpi" data-hk="kpi:paid" tabindex="0"><div class="l">Paid rate</div><div class="v">80%<small></small></div><div class="d">12 of 15 claims, CY2026 (fake)</div></div>
+      <div class="kpi" data-hk="kpi:open" tabindex="0"><div class="l">Open items</div><div class="v">7</div><div class="d">needs review</div></div>
+    </div>
+    <div class="card">
+      <h2>Sample table <a class="q" href="#h-how" aria-label="Help: how it works">?</a></h2>
+      <p class="sub">Click a header to sort. Hover, tap or tab to a dotted word for its definition. <button type="button" class="sm noprint" id="csvBtn">Export CSV</button></p>
+      <div class="tw"><table id="t1">
+        <thead><tr>
+          <th data-sort><span class="thd" data-hk="col:plan" tabindex="0">Plan</span></th>
+          <th data-sort class="n"><span class="thd" data-hk="col:paid" tabindex="0">Paid rate</span></th>
+          <th><span class="tip-term" data-hk="carc" tabindex="0">CARC</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Plan A (fake)</td><td class="n" data-tip="12 paid of 15 claims in 2026 (fake)">80%</td><td><span class="tip-term" data-hk="co96" tabindex="0">CO-96</span></td></tr>
+          <tr><td>Plan B (fake)</td><td class="n" data-tip="9 paid of 20 claims in 2026 (fake)">45%</td><td>—</td></tr>
+          <tr><td>Plan C (fake)</td><td class="n" data-tip="19 paid of 20 claims in 2026 (fake)">95%</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+<!--@HELP-->
+</main>
+<!--@FOOTER-->
+<div id="tip" hidden></div>
+<div id="hov" role="tooltip" hidden></div>
+<script>
+window.HELPK={
+ "kpi:paid":{t:"Paid rate",d:"Share of claims the payer paid. Tells you how often this plan pays, not the margin.",ex:["80% = 12 paid of 15 claims (fake)."],src:"KPI tiles",a:"g-example"},
+ "kpi:open":{t:"Open items",d:"Rows still waiting for a decision.",ex:[],src:"KPI tiles"},
+ "col:plan":{t:"Plan",d:"The payer product on the claim.",ex:[],src:"Table columns",a:"g-example"},
+ "col:paid":{t:"Paid rate",d:"Paid ÷ (paid + denied) in the current plan year.",ex:["Hover a cell for its counts."],src:"Table columns",a:"g-example"},
+ carc:{t:"CARC",d:"Claim Adjustment Reason Code: why a payer paid differently than billed.",ex:[],src:"Glossary",a:"g-example"},
+ co96:{t:"CO-96",d:"Non-covered charge.",ex:[],src:"CARC",a:"g-example"}
+};
+/*@JS*/
+document.addEventListener("DOMContentLoaded",()=>{document.getElementById("csvBtn").onclick=()=>SAW.tableToCSV(document.getElementById("t1"),"sample-table.csv")});
+</script>
+</body>
+</html>

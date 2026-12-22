@@ -1,0 +1,21 @@
+<div class=card><h3 id=h-what>What it does</h3><p>A stepped workbook that matches claim lines from two source extracts to their claim line numbers. It fills what it can from a prior-finals file, queues the rest for you, lists blanks and exceptions for review, and writes the output files.</p></div>
+<div class=card><h3 id=h-quick>Quick start</h3><ol><li><b>Setup:</b> choose an app folder (Chrome or Edge), and check the column mapping.</li><li><b>Build:</b> load extract-a.csv, extract-b.csv and prior-finals.csv, or click <b>Rebuild from bundled files</b>.</li><li><b>Queue:</b> type the line number for each row. The badge drops as you go.</li><li><b>Review:</b> fix, accept or exclude each blank and exception.</li><li><b>Generate:</b> write the final file and the exceptions file.</li></ol></div>
+<div class=card><h3 id=h-views>Each view</h3><dl class=gl>
+<dt id=v-setup>Setup view</dt><dd>App folder, the source files, and which column holds each field.</dd>
+<dt id=v-build>Build view</dt><dd>Load files, build rows, and see every row with its status.</dd>
+<dt id=v-queue>Queue view</dt><dd>Rows still missing a line number, with an input on each.</dd>
+<dt id=v-review>Review view</dt><dd>Blanks and exceptions, each with a reason and actions.</dd>
+<dt id=v-gen>Generate view</dt><dd>Counts, the files it will write, and past runs.</dd>
+<dt id=v-data>Data view</dt><dd>Export and import JSON, and the audit log with Undo.</dd></dl></div>
+<div class=card><h3 id=h-how>How it works</h3><p>Build reads each extract with the column mapping and makes one row per claim line. If the prior-finals file already has that claim ID and item, the row takes its line number and is <b>Matched</b>. Rows with no match go to the <b>Queue</b>. Rows with a missing quantity or amount are <b>Blank</b>; rows whose amount differs from prior finals by more than $1.00 are an <b>Exception</b>. Every change is saved here and to the app folder, logged, and can be undone.</p></div>
+<div class=card><h3 id=h-faq>FAQ</h3><dl class=gl><dt>Is this real claim data?</dt><dd>No. Vendors, claim IDs, items and amounts are fictional.</dd><dt>Where do the output files go?</dt><dd>Into an <code>output</code> folder inside the app folder, or your Downloads if there's no folder.</dd><dt>Can I generate with rows still in the queue?</dt><dd>Yes, but they're left out of the final file and listed in the exceptions file. The page warns you first.</dd></dl></div>
+<div class=card><h3 id=h-gl>Glossary</h3><dl class=gl>
+<dt id=g-matched>Matched</dt><dd>The line number came from prior finals.</dd>
+<dt id=g-needs>Needs line</dt><dd>No line number yet; the row is in the Queue.</dd>
+<dt id=g-filled>Filled</dt><dd>You typed the line number in the Queue.</dd>
+<dt id=g-exc>Exception</dt><dd>Something doesn't agree, like the amount differs from prior finals.</dd>
+<dt id=g-blank>Blank</dt><dd>A required field (quantity or amount) is empty in the source.</dd>
+<dt id=g-excl>Excluded</dt><dd>You chose to leave the row out of the final file.</dd>
+<dt id=g-line>Line number</dt><dd>The position of the item on its claim, 1 to 999.</dd>
+<dt id=g-pf>Prior finals</dt><dd>The output from earlier runs, used to fill line numbers it already knows.</dd>
+<dt id=g-ext>Extract</dt><dd>A CSV or XLSX export from a source system.</dd></dl></div>

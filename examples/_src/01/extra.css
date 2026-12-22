@@ -1,0 +1,8 @@
+.narr{font-size:16px;line-height:1.6;border-left:4px solid var(--accent);padding-left:14px}
+.kpi .l .thd{text-decoration-color:var(--b)}
+body.ro .admin,body.ro .rw{display:none!important}
+#roBanner{background:#eef0fb;border-bottom:1px solid #c7cbf0;padding:8px 22px;font-weight:700;color:#1b1760}
+.qcount{font-size:13px}
+.sitecell{font-weight:700}
+.ack{opacity:.55}
+@media print{#roBanner{display:block}}

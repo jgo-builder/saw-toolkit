@@ -1,0 +1,13 @@
+import json, sys, datetime
+r = json.load(open(sys.argv[1])); out = sys.argv[2]; b = r["browser"]; s = r["static"]
+def ok(x): return "PASS" if x else "FAIL"
+lines = [f"# CONFORMANCE: {r['file'].split('/')[-1]}", "", f"- Date: {datetime.datetime.now().strftime('%b %-d, %Y %-I:%M %p')}", f"- Level: see sfwa:level meta (Level 1 load + Level 2 export where the app holds data)", f"- Size: {r['bytes']:,} bytes", "",
+ "## Static checks", f"- External URLs (besides the credit link): {ok(not s['external_urls'])} {s['external_urls'] or ''}", f"- fetch / XHR / import() / module / localhost / @import / CDN: {ok(not s['banned_tokens'])} {s['banned_tokens'] or ''}",
+ f"- Non-data url(): {ok(not s['url_refs'])}", f"- Privacy terms (org, owner, paths, emails): {ok(not s['privacy_hits'])} {s['privacy_hits'] or ''}", f"- Dark red colors: {ok(not s['dark_reds'])}", f"- Credit link present: {ok(s['credit_link'])}", f"- sfwa meta tags: {ok(s['sfwa_meta'])}", "",
+ "## Browser checks (headless Chromium, offline context)", f"- Network requests while loading and using: {ok(not b['network_requests'])} ({len(b['network_requests'])})", f"- Console / page errors: {ok(not b['console_errors'])} {b['console_errors'][:3] or ''}",
+ f"- Every view renders, no errors: {ok(not b['view_errors'])} ({len(b['views'])} views)", f"- Hash links resolve: {ok(not b['badAnchors'])} {b['badAnchors'] or ''}", f"- Every data-hk key exists in HELPK: {ok(not b['missingHelpk'])}", f"- Every HELPK help anchor exists: {ok(not b['badHelpAnchors'])}",
+ f"- HELPK entries: {b['helpkCount']}; A–Z index items: {b['azItems']}", f"- Popup opens on hover: {ok(b.get('popup_opens'))}; Esc closes: {ok(b.get('popup_esc_closes'))}", f"- Help search highlights: {ok(b.get('help_search_marks',0)>0)}",
+ f"- Command palette (Ctrl+K): {ok(b.get('palette_opens', True))}" + ("" if 'palette_opens' in b else " (Quick tier: not included)"), f"- JSON export: {ok(b.get('export_ok', True))}" + (f" ({b.get('export_name')})" if 'export_ok' in b else " (Quick tier: no data to export)"),
+ f"- Print hides nav: {ok(b['print_nav_hidden'])}", f"- 390px phone width, no sideways scroll: {ok(not b['mobile_overflow'])} {b['mobile_overflow'] or ''}", f"- Tap targets >= 44px: {ok(not b['tap_targets_under_44'])} {b['tap_targets_under_44'] or ''}", f"- No sample-data banner or labels on screen: {ok(b['noBanner'] and not b['visible_sample_labels'])} {b['visible_sample_labels'] or ''}", f"- Help → About says Built with SAW Bot 1.0: {ok(b['about10'])}", "",
+ f"**Overall: {ok(r['pass'])}**", "", "Skipped (no browser): none. Folder picker can't be automated headless; its buttons were checked to hide when unsupported.", ""]
+open(out, "w").write("\n".join(lines)); print("\n".join(lines[-4:-2]))

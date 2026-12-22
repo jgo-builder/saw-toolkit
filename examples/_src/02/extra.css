@@ -1,0 +1,20 @@
+.code{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;border-radius:6px;font-weight:800;font-size:13px;color:#fff;padding:0 6px}
+.c-PTO{background:#0369a1}.c-CO{background:#c01c1c}.c-LT{background:#a15c00}.c-LE{background:#854d0e}.c-NS{background:#be185d}.c-PL{background:#047857}.c-TR{background:#565a7a}
+.sitegrp h3{display:flex;align-items:center;gap:10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.gal .card{margin:0;border-top:5px solid var(--b)}
+.gal .card.CO{border-top-color:#c01c1c}.gal .card.PTO{border-top-color:#0369a1}.gal .card.LT,.gal .card.LE{border-top-color:#a15c00}.gal .card.NS{border-top-color:#be185d}.gal .card.PL{border-top-color:#047857}
+.sg td,.sg th{text-align:center;padding:4px;min-width:44px}
+.sg td.nm,.sg th.nm{text-align:left;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:2}
+.sg .D{background:#eef0fb;color:#2a2480;font-weight:700}.sg .E{background:#fce7f3;color:#9d174d;font-weight:700}
+.sg .X{background:#fdecec;color:#c01c1c;font-weight:800}
+.sg th.wk{background:#eceef7}.sg th.today{background:var(--accent);color:#fff}
+.hm{display:grid;grid-template-columns:60px repeat(13,1fr);gap:4px;align-items:center}
+.hm .c{height:38px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+.hm .lab{font-size:13px;color:var(--mut);font-weight:700}
+.wiz{display:flex;flex-direction:column;gap:10px}
+.wiz .st{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wiz .st .n{width:36px;height:36px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.wiz .st.done .n{background:var(--good);color:#fff}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ptbar{height:12px;border-radius:6px;background:#e6e8f2;overflow:hidden}.ptbar i{display:block;height:100%;background:var(--accent)}

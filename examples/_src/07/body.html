@@ -1,0 +1,31 @@
+<section id=setup data-t="Setup"><h1>1 · Setup</h1><p class=desc>Pick a data folder and map each source extract to its columns. You do this once.</p>
+ <div class=steps id=steps1></div>
+ <div class=grid2><div class=card><h3>App folder</h3><p id=folderState class=muted></p><div class="row needs-folder"><button type=button class=pri data-act=folder>Choose app folder</button><button type=button data-act=reconnect>Reconnect folder</button></div><p class="no-folder muted">This browser can't keep a folder. Use Export JSON to save and Import JSON to load; generated files download instead.</p></div>
+ <div class=card><h3><span class=thd tabindex=0 data-hk=sources>Source files</span></h3><div id=srcList></div></div></div>
+ <div class=card><h3><span class=thd tabindex=0 data-hk=map>Column mapping</span></h3><p class=muted>Which column in each extract holds each field. Pick from the headers found in the file.</p><div class=tw><table id=mapT></table></div></div>
+</section>
+<section id=build data-t="Build"><h1>2 · Build</h1><p class=desc>Load the extracts and the prior finals. Build turns them into one row per claim line and fills line numbers it already knows.</p>
+ <div class=steps id=steps2></div>
+ <div class=grid2><div class=card><h3>Load files</h3><div class=formgrid style="display:grid;gap:10px"><div><label for=fA>Extract A (CSV or XLSX)</label><input type=file id=fA accept=".csv,.xlsx"></div><div><label for=fB>Extract B (CSV or XLSX)</label><input type=file id=fB accept=".csv,.xlsx"></div><div><label for=fP>Prior finals (CSV or XLSX)</label><input type=file id=fP accept=".csv,.xlsx"></div></div><div class=row style="margin-top:12px"><button type=button class=pri id=bRun>Build rows</button><button type=button id=bSample>Rebuild from bundled files</button></div><p class=muted>Build shows a preview first. You can Undo it.</p></div>
+ <div class=card><h3>Last build</h3><div class=kpis id=bK style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"></div></div></div>
+ <div class=card><div class=row style="justify-content:space-between"><h3 style="margin:0">All rows</h3><div class=row><label for=bF class=sr>Status filter</label><select id=bF></select><button type=button class=sm data-csv=bT data-name=claim-rows>Export CSV</button></div></div><div class=tw style="margin-top:10px"><table id=bT></table></div></div>
+</section>
+<section id=queue data-t="Queue"><h1>3 · Queue</h1><p class=desc>Claim lines with no line number yet. Type the line number from the claim; the badge counts what's left.</p>
+ <div class=steps id=steps3></div>
+ <div class=card><div class=row style="justify-content:space-between"><h3 style="margin:0"><span class=thd tabindex=0 data-hk=queue>Needs a line number</span></h3><span class=fcount id=qCount></span></div><div class=tw style="margin-top:10px"><table id=qT></table></div></div>
+</section>
+<section id=review data-t="Review"><h1>4 · Review</h1><p class=desc>Blanks and exceptions the build couldn't settle. Fix the source, accept, or exclude each one.</p>
+ <div class=steps id=steps4></div>
+ <div class=card><div class=tw><table id=rT></table></div></div>
+</section>
+<section id=gen data-t="Generate"><h1>5 · Generate</h1><p class=desc>Write the output files: the final claim lines and an exceptions list.</p>
+ <div class=steps id=steps5></div>
+ <div class=grid2><div class=card><h3>Ready to generate</h3><div class=kpis id=gK style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"></div><p id=gWarn></p><div class=row><button type=button class=pri id=gRun>Generate files</button></div></div>
+ <div class=card><h3>Files this writes</h3><div id=gFiles></div></div></div>
+ <div class=card><h3><span class=thd tabindex=0 data-hk=runs>Generated runs</span></h3><div class=tw><table id=gT></table></div></div>
+</section>
+<section id=data data-t="Data"><h1>Data</h1><p class=desc>Backups, moving to another computer, and the audit log.</p>
+ <div class=grid2><div class=card><h3>Backup and move</h3><div class=row><button type=button class=pri data-act=export>Export JSON</button><button type=button data-act=import>Import JSON</button></div><p class=muted>Import shows a preview first and can be undone.</p></div>
+ <div class=card><h3>Your name for the audit log</h3><div class=row><label for=whoIn class=sr>Your name</label><input id=whoIn placeholder="Your name"><button type=button data-act=undo>↶ Undo last change</button></div></div></div>
+ <div class=card><h3><span class=thd tabindex=0 data-hk=audit>Audit log</span></h3><div class=tw><table id=auditT></table></div></div>
+</section>

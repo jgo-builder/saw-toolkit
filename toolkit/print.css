@@ -1,0 +1,11 @@
+/* SAW toolkit: print (PRINT CURRENT VIEW). Print rules for PRINT CURRENT VIEW. */
+@media print{
+ #topnav,.noprint,a.q,#tip,#hov,#toTop,.brandbar .right button{display:none!important}
+ body{background:#fff;font-size:12pt}main{padding:0;max-width:none}
+ .card,.kpi{box-shadow:none;border-color:#bbb;break-inside:avoid}
+ th{position:static}.tw{overflow:visible}
+ .brandbar .logo{height:0.6in}   /* logo stays >= 1 inch wide in print */
+ a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+ footer{background:none;color:#444;border-top:1px solid #bbb}footer b{color:#000}
+ @page{size:letter;margin:0.5in}
+}

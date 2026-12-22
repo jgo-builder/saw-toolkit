@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAW Template · Your Organization</title>
+<!-- SAW conformance, using the SFWA spec's meta tags (iamsingle.app/docs). Level 1 = self-contained; 2 = portable; 3 = self-saving. -->
+<meta name="sfwa:level" content="1">
+<meta name="sfwa:version" content="1.0.0">
+<meta name="sfwa:license" content="GPL-3.0-or-later">
+<meta name="sfwa:source" content="">
+<meta name="sfwa:network" content="none">
+<style>
+/* SAW toolkit: base CSS. Neutral color tokens.
+   Sizes raised to a readability floor (body >=15px, tables >=13.5px). */
+:root{--b:#0f4c5c;--b2:#0a3640;--red:#e07a3d;--grey:#78797C;--teal:#008D96;--orange:#F99D1C;--green:#99AD3B;
+ --bg:#f5f4f4;--card:#fff;--line:#e2dfe0;--txt:#1d1b1c;--mut:#66676a;--good:#2E7D5B;--warn:#a35f00;--bad:#b3261e;--tint:#eef5f6;
+ --sh:0 1px 2px rgba(15,40,50,.06),0 4px 14px rgba(15,40,50,.06)}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 Inter,"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--txt)}
+h1,h2,h3{color:var(--b);letter-spacing:.01em;margin:0 0 10px}
+h1{font:400 28px/1.2 "Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+h2{font-size:17px}h3{font-size:15.5px;margin:14px 0 6px}
+.doc p,.doc li,.serif{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:16.5px}
+a{color:var(--b)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+button,select,input,textarea{font:inherit}
+button{background:#fff;border:1px solid #cfcacb;border-radius:7px;padding:6px 12px;cursor:pointer;color:var(--txt);min-height:36px}
+button:hover{border-color:var(--b)}button.pri{background:var(--b);color:#fff;border-color:var(--b)}button.pri:hover{background:var(--b2)}
+button.sm{padding:3px 9px;font-size:13.5px;min-height:30px}button:disabled{opacity:.5;cursor:not-allowed}
+input,select{border:1px solid #cfcacb;border-radius:7px;padding:6px 8px;background:#fff}
+main{padding:16px 20px 30px;max-width:1500px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--sh);break-inside:avoid}
+.card .sub,.mut{color:var(--mut);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+/* KPI tiles: taller/wider with room for a mini chart */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;box-shadow:var(--sh);position:relative;overflow:hidden;min-height:120px;display:flex;flex-direction:column}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--b)}
+.kpi .l{font-size:13px;font-weight:700;color:var(--mut)}.kpi .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}.kpi .d{font-size:13px;color:var(--mut);margin-top:auto}
+.banner{border:1px solid var(--line);border-left:5px solid var(--b);background:#fff;border-radius:8px;padding:10px 12px;margin:0 0 14px}
+.banner.warn{border-left-color:var(--orange);background:#fff8ec}.banner.ok{border-left-color:var(--good);background:#eef6f1}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+/* Brand bar, nav, footer */
+.brandbar{background:#fff;display:flex;align-items:center;flex-wrap:wrap;border-bottom:4px solid var(--b)}
+.brandbar .logo{display:block;height:56px;width:auto;max-width:min(560px,70vw);object-fit:contain;margin:12px 18px}
+.brandbar .app{padding:4px 18px;font-weight:700;color:var(--b);font-size:17px}
+.brandbar .app small{display:block;font-weight:400;color:var(--grey);font-size:13.5px}
+.brandbar .right{margin-left:auto;padding:0 18px;font-size:13.5px;color:var(--mut)}
+#topnav{display:flex;flex-wrap:wrap;padding:0 12px;background:linear-gradient(90deg,#0f4c5c,#0a3640 60%,#e07a3d);position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#topnav a,#topnav button{background:transparent;color:#fff;border:0;border-radius:0;padding:11px 14px;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+#topnav a:hover,#topnav button:hover{background:rgba(0,0,0,.22)}#topnav .cur{box-shadow:inset 0 -4px 0 #fff}
+#topnav .sp{margin-left:auto}
+footer{background:#122026;color:#d5e0e4;padding:12px 20px;min-height:52px;font-size:13px;line-height:20px;letter-spacing:.03em;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;margin-top:20px}
+footer b{color:#fff}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--b);color:#fff;border:0;font-size:20px;box-shadow:var(--sh)}
+/* Small screens / iPhone */
+@media (max-width:820px){main{padding:10px}#topnav{padding:0}#topnav a,#topnav button{flex:1 1 auto;text-align:center}.brandbar .logo{height:44px;margin:10px 12px}.brandbar .right{margin:0;padding:0 12px 8px}.grid2{grid-template-columns:1fr}}
+
+/* SAW toolkit: tables (sizes at the readability floor) */
+.tw{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #eeeaea;vertical-align:top}
+th{background:#f7f2f3;font-size:13.5px;font-weight:700;color:#5a4a4d;position:sticky;top:var(--stick,0px);z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fcf8f8}tr.tot td{font-weight:700;background:#faf6f6;border-top:2px solid #e5dcdd}
+th[data-sort]{cursor:pointer;white-space:nowrap}th[data-sort]:hover{color:var(--b)}
+th[data-dir=asc]::after{content:" ▲";font-size:10px}th[data-dir=desc]::after{content:" ▼";font-size:10px}
+
+/* SAW toolkit: tip + hover-card chrome */
+#tip{position:fixed;z-index:90;pointer-events:none;background:#1d1b1c;color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;max-width:320px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#hov{position:fixed;z-index:85;max-width:380px;background:#fff;border:1px solid #0f4c5c;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:10px 12px;font-size:14px;line-height:1.4}
+#hov h4{margin:0 0 4px;color:#0f4c5c;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+#hov .src{color:#66676a;font-size:11px;margin-top:6px}
+#hov .ex{border-left:3px solid #0f4c5c;padding-left:8px;margin:5px 0}
+.thd,.tip-term{border-bottom:1px dotted currentColor;cursor:help}
+.thd:focus-visible,.tip-term:focus-visible{outline:2px solid #0f4c5c;outline-offset:1px}
+@media print{#tip,#hov{display:none!important}}
+
+/* SAW toolkit: print (PRINT CURRENT VIEW). Print rules for PRINT CURRENT VIEW. */
+@media print{
+ #topnav,.noprint,a.q,#tip,#hov,#toTop,.brandbar .right button{display:none!important}
+ body{background:#fff;font-size:12pt}main{padding:0;max-width:none}
+ .card,.kpi{box-shadow:none;border-color:#bbb;break-inside:avoid}
+ th{position:static}.tw{overflow:visible}
+ .brandbar .logo{height:0.6in}   /* logo stays >= 1 inch wide in print */
+ a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+ footer{background:none;color:#444;border-top:1px solid #bbb}footer b{color:#000}
+ @page{size:letter;margin:0.5in}
+}
+
+</style>
+</head>
+<body data-app="SAW Template">
+<!-- SAW toolkit: brand bar + nav + footer. The logo is a neutral inline SVG mark; swap in your own logo if you have one. -->
+<header class="brandbar">
+  <svg class="logo" viewBox="0 0 56 56" role="img" aria-label="Logo placeholder" xmlns="http://www.w3.org/2000/svg"><rect width="56" height="56" rx="10" fill="#0f4c5c"/><rect x="12" y="12" width="24" height="32" rx="2" fill="#f4f6f7"/><path d="M36 16h8l-4 5 4 5-4 5 4 5h-8z" fill="#e07a3d"/><rect x="16" y="18" width="14" height="2.5" rx="1" fill="#0f4c5c"/><rect x="16" y="24" width="10" height="2.5" rx="1" fill="#0f4c5c"/><rect x="16" y="30" width="12" height="2.5" rx="1" fill="#0f4c5c"/></svg>
+  <div class="app">SAW Template<small>Team Tools</small></div>
+  <div class="right">Data: 1/1/2026 – 11/30/2026 (fake) · Generated <span data-ct-now></span></div>
+</header>
+<nav id="topnav" aria-label="Main">
+  <a href="#home">Home</a>
+  <!-- more sections here -->
+  <span class="sp"></span>
+  <button type="button" data-print>PRINT CURRENT VIEW</button>
+  <a href="#help">Help</a>
+</nav>
+
+<main>
+  <section id="home" data-t="Home">
+    <div class="banner">SAW template, fake data only. Replace this banner with the page's one-line purpose.</div>
+    <div class="kpis">
+      <div class="kpi" data-hk="kpi:paid" tabindex="0"><div class="l">Paid rate</div><div class="v">80%<small></small></div><div class="d">12 of 15 claims, CY2026 (fake)</div></div>
+      <div class="kpi" data-hk="kpi:open" tabindex="0"><div class="l">Open items</div><div class="v">7</div><div class="d">needs review</div></div>
+    </div>
+    <div class="card">
+      <h2>Sample table <a class="q" href="#h-how" aria-label="Help: how it works">?</a></h2>
+      <p class="sub">Click a header to sort. Hover, tap or tab to a dotted word for its definition. <button type="button" class="sm noprint" id="csvBtn">Export CSV</button></p>
+      <div class="tw"><table id="t1">
+        <thead><tr>
+          <th data-sort><span class="thd" data-hk="col:plan" tabindex="0">Plan</span></th>
+          <th data-sort class="n"><span class="thd" data-hk="col:paid" tabindex="0">Paid rate</span></th>
+          <th><span class="tip-term" data-hk="carc" tabindex="0">CARC</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Plan A (fake)</td><td class="n" data-tip="12 paid of 15 claims in 2026 (fake)">80%</td><td><span class="tip-term" data-hk="co96" tabindex="0">CO-96</span></td></tr>
+          <tr><td>Plan B (fake)</td><td class="n" data-tip="9 paid of 20 claims in 2026 (fake)">45%</td><td>—</td></tr>
+          <tr><td>Plan C (fake)</td><td class="n" data-tip="19 paid of 20 claims in 2026 (fake)">95%</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+<!-- SAW toolkit: Help & Guide A–Z section (Attendance Tracker model). One combined help page; every "?" link and keyword points into it.
+     Put <a class="q" href="#h-topic" aria-label="Help: topic">?</a> next to card titles. Glossary terms: <a class="gl" href="#g-term">term</a>. -->
+<section id="help" data-t="Help &amp; Guide A–Z">
+  <div class="card doc" id="hxTop">
+    <h2>Help &amp; Guide A–Z</h2>
+    <p class="mut">Everything about this page in one place. Search the index, or click any <b>?</b> or dotted word on the page to jump here.</p>
+    <input type="search" id="hxSearch" placeholder="Search every term, section and menu…" aria-label="Search help" style="width:100%">
+    <div id="hxIndex" class="hxidx"></div>
+  </div>
+  <div class="card doc" id="h-start"><h3>Quick start</h3><p>What this page is for, where the data comes from (date range only, no internal file paths on shareable pages), and the 3 things most people do first.</p></div>
+  <div class="card doc" id="h-how"><h3>How it works</h3><p>Rules, calculations and definitions, written as: what it tells you → how it is calculated → what to do / caveats. Include a worked example.</p></div>
+  <div class="card doc" id="h-guide"><h3>Guide, screen by screen</h3><p>One entry per screen or menu, with a fake-data screenshot (click to enlarge) when the build tier includes it.</p></div>
+  <div class="card doc" id="glossary"><h3>Glossary</h3>
+    <dl class="gloss">
+      <dt id="g-example">Example term</dt><dd>Definition in plain words. <span class="mut">Worked example: …</span></dd>
+    </dl>
+  </div>
+  <div class="card doc" id="h-about"><h3>About &amp; version history</h3><p>Version, build time, and release notes, newest first.</p></div>
+</section>
+<style>
+.hxidx{columns:3 220px;margin-top:10px;font-size:14px}.hxidx a{display:block;padding:2px 0;break-inside:avoid}
+.gloss dt{font-weight:700;margin-top:10px}.gloss dt:target,.card:target{outline:3px solid var(--orange);outline-offset:2px}
+a.q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--b);font-size:13px;font-weight:700;text-decoration:none;margin-left:6px}
+a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+</style>
+
+</main>
+
+<footer>
+  <span><b>Your Organization</b> · Team Tools · SAW Template</span>
+  <span>v1.0.0 · built 12/21/2026 7:16 PM</span>
+</footer>
+
+<div id="tip" hidden></div>
+<div id="hov" role="tooltip" hidden></div>
+<script>
+window.HELPK={
+ "kpi:paid":{t:"Paid rate",d:"Share of claims the payer paid. Tells you how often this plan pays, not the margin.",ex:["80% = 12 paid of 15 claims (fake)."],src:"KPI tiles",a:"g-example"},
+ "kpi:open":{t:"Open items",d:"Rows still waiting for a decision.",ex:[],src:"KPI tiles"},
+ "col:plan":{t:"Plan",d:"The payer product on the claim.",ex:[],src:"Table columns",a:"g-example"},
+ "col:paid":{t:"Paid rate",d:"Paid ÷ (paid + denied) in the current plan year.",ex:["Hover a cell for its counts."],src:"Table columns",a:"g-example"},
+ carc:{t:"CARC",d:"Claim Adjustment Reason Code: why a payer paid differently than billed.",ex:[],src:"Glossary",a:"g-example"},
+ co96:{t:"CO-96",d:"Non-covered charge.",ex:[],src:"CARC",a:"g-example"}
+};
+/* SAW toolkit: hover/tap popups. Copied unchanged from the hover-popups draft skill
+.
+   Needs: <div id="tip" hidden></div><div id="hov" role="tooltip" hidden></div> and a global HELPK map.
+   Short tip: data-tip="text".  Rich card: data-hk="key" + HELPK[key]={t,d,ex:[],src,a}. */
+window.HELPK = window.HELPK || {};
+(function(){
+  const tip=document.getElementById("tip"), hov=document.getElementById("hov");
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  let hovT=null, hovFor=null, tipAt=0, lpT=null, lpDone=false, skipFocus=false, pinnedClosed=null, openAtPointer=false;
+
+  function stickyBottom(){
+    let b=0;
+    for (const s of ["#topnav","#subnav","#filters","header",".brandbar"]){
+      const e=document.querySelector(s); if(!e||e.hidden) continue;
+      const p=getComputedStyle(e).position;
+      if(p!=="sticky"&&p!=="fixed") continue;
+      const r=e.getBoundingClientRect();
+      if(r.height&&r.top<innerHeight/2&&r.bottom>b) b=r.bottom;
+    }
+    return b;
+  }
+  function place(el, r, cur){
+    const top0=Math.max(8, stickyBottom()+6), avail=innerHeight-top0-8;
+    el.style.maxHeight=avail+"px"; el.style.overflowY="auto";
+    const hh=Math.min(el.offsetHeight, avail);
+    let x, y;
+    if(cur){
+      x=Math.min(innerWidth-el.offsetWidth-10, cur.x+14);
+      y=cur.y+18+hh>innerHeight ? cur.y-hh-10 : cur.y+18;
+      if(y<top0) y=top0;
+    } else {
+      x=r.left; y=r.bottom+6;
+      if(x+el.offsetWidth>innerWidth-8) x=Math.max(8, innerWidth-el.offsetWidth-8);
+      if(y+hh>innerHeight-8){ const up=r.top-hh-6; y=up>=top0?up:Math.max(top0, innerHeight-8-hh); }
+      if(y<top0) y=top0;
+    }
+    el.style.left=x+"px"; el.style.top=y+"px";
+  }
+  function showTip(t, ev){
+    tip.textContent=t.dataset.tip; tip.hidden=false;
+    place(tip, t.getBoundingClientRect(), ev ? {x:ev.clientX, y:ev.clientY} : null);
+  }
+  function hideTip(){ tip.hidden=true; }
+  function showHov(el){
+    const k=el.dataset.hk, h=HELPK[k]; if(!h) return;
+    hov.innerHTML=`<h4>${esc(h.t||k)}</h4>${h.d?`<div>${h.d}</div>`:""}${(h.ex||[]).map(x=>`<div class="ex">${esc(x)}</div>`).join("")}${h.src||h.a?`<div class="src">${esc(h.src||"")}${h.a?` · <a href="#${esc(h.a)}">More in Glossary</a>`:""}</div>`:""}`;
+    hov.hidden=false; hovFor=el; el.setAttribute("aria-expanded","true");
+    pinnedClosed=null;
+    place(hov, el.getBoundingClientRect());
+  }
+  function hideHov(){
+    clearTimeout(hovT);
+    if(hovFor) hovFor.setAttribute("aria-expanded","false");
+    hov.hidden=true; hovFor=null;
+  }
+
+  document.addEventListener("mousemove", e=>{
+    const t=e.target.closest && e.target.closest("[data-tip]");
+    if(!t){ hideTip(); return; }
+    showTip(t, e);
+  });
+  document.addEventListener("mouseover", e=>{
+    const el=e.target.closest && e.target.closest("[data-hk]");
+    if(el){
+      if(el===pinnedClosed) return;
+      clearTimeout(hovT); hovT=setTimeout(()=>showHov(el), 220);
+    } else if(!e.target.closest("#hov")){
+      if(!e.target.closest("[data-hk],[data-tip]")) pinnedClosed=null;
+      clearTimeout(hovT); hovT=setTimeout(hideHov, 250);
+    }
+  });
+  document.addEventListener("focusin", e=>{
+    if(skipFocus){ skipFocus=false; return; }
+    const el=e.target.closest && e.target.closest("[data-hk],[data-tip]");
+    if(el && el.dataset.hk) showHov(el);
+    else if(el && el.dataset.tip) showTip(el);
+    else if(!e.target.closest("#hov")) hideHov();
+  });
+  document.addEventListener("pointerdown", e=>{
+    const el=e.target.closest && e.target.closest("[data-hk]");
+    openAtPointer=!!(el && hovFor===el && !hov.hidden);
+  }, true);
+  document.addEventListener("click", e=>{
+    if(e.target.closest("#hov a")){ hideHov(); return; }
+    if(e.target.closest("#hov")) return;
+    if(e.target.closest("th[data-sort]") && !lpDone) return;
+    const el=e.target.closest("[data-hk],[data-tip]");
+    if(el && el.dataset.hk){
+      if(openAtPointer){ hideHov(); pinnedClosed=el; return; }
+      showHov(el); return;
+    }
+    if(el && el.dataset.tip){
+      if(!tip.hidden && tip.textContent===el.dataset.tip && Date.now()-tipAt>600) hideTip();
+      else { tipAt=Date.now(); showTip(el); }
+      return;
+    }
+    hideHov(); hideTip();
+  });
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape" && (!hov.hidden || !tip.hidden)){
+      const f=hovFor; hideHov(); hideTip();
+      if(f){ skipFocus=true; f.focus(); }
+      e.preventDefault();
+    }
+  });
+  document.addEventListener("touchstart", e=>{
+    const s=e.target.closest && e.target.closest("th .thd");
+    lpDone=false; clearTimeout(lpT);
+    if(s) lpT=setTimeout(()=>{ lpDone=true; showHov(s); }, 500);
+  }, {passive:true});
+  document.addEventListener("touchend", ()=>clearTimeout(lpT), {passive:true});
+  document.addEventListener("touchmove", ()=>clearTimeout(lpT), {passive:true});
+  document.addEventListener("click", e=>{
+    if(e.target.closest("th[data-sort]") && lpDone){ lpDone=false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+})();
+
+/* SAW toolkit: click-to-sort tables. Header markup: <th data-sort><span class="thd" data-hk="col:x" tabindex="0">Label</span></th>
+   Works with popups.js (long-press on a header opens its definition instead of sorting). Numbers ignore $ , % signs. */
+(function(){
+  const num=s=>{const t=String(s).replace(/[$,%\s]/g,"");return t!==""&&!isNaN(t)?parseFloat(t):null};
+  function sortBy(th){
+    const table=th.closest("table"),i=[...th.parentNode.children].indexOf(th),dir=th.dataset.dir==="asc"?"desc":"asc";
+    th.parentNode.querySelectorAll("th").forEach(h=>{if(h!==th)delete h.dataset.dir});th.dataset.dir=dir;
+    th.setAttribute("aria-sort",dir==="asc"?"ascending":"descending");
+    const m=dir==="asc"?1:-1,body=table.tBodies[0];
+    [...body.rows].filter(r=>!r.classList.contains("tot")).sort((a,b)=>{
+      const x=a.cells[i]?a.cells[i].innerText:"",y=b.cells[i]?b.cells[i].innerText:"",nx=num(x),ny=num(y);
+      return (nx!==null&&ny!==null?nx-ny:x.localeCompare(y,undefined,{numeric:true}))*m;
+    }).forEach(r=>body.insertBefore(r,body.querySelector("tr.tot")));
+  }
+  document.addEventListener("click",e=>{const th=e.target.closest&&e.target.closest("th[data-sort]");if(th&&!e.defaultPrevented)sortBy(th)});
+  document.addEventListener("keydown",e=>{const th=e.target.closest&&e.target.closest("th[data-sort]");if(th&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sortBy(th)}});
+  window.SAW=Object.assign(window.SAW||{},{sortBy});
+})();
+
+/* SAW toolkit: app shell. Section switching from the top nav, back-to-top button, local-time stamps, PRINT CURRENT VIEW.
+   Sections: <section id="x" data-t="Title">; nav links: <a href="#x">.  One view at a time. */
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const ct=d=>new Intl.DateTimeFormat("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}).format(d);
+  function show(id){
+    const secs=$$("main > section[data-t]");if(!secs.length)return;
+    const target=secs.find(s=>s.id===id)||secs[0];
+    secs.forEach(s=>s.hidden=s!==target);
+    $$("#topnav a[href^='#']").forEach(a=>a.classList.toggle("cur",a.getAttribute("href")==="#"+target.id));
+    document.title=(target.dataset.t?target.dataset.t+" · ":"")+(document.body.dataset.app||document.title.split(" · ").pop());
+  }
+  function route(){
+    const h=decodeURIComponent(location.hash.slice(1));if(!h){show("");return}
+    const el=document.getElementById(h);if(!el)return;
+    const sec=el.closest("main > section[data-t]");show(sec?sec.id:h);
+    if(sec&&el!==sec)setTimeout(()=>el.scrollIntoView({block:"start"}),0); else window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);
+  document.addEventListener("DOMContentLoaded",()=>{
+    route();
+    $$("[data-ct-now]").forEach(e=>e.textContent=ct(new Date()));
+    const b=document.createElement("button");b.id="toTop";b.type="button";b.className="noprint";b.title="Back to the top";b.setAttribute("aria-label","Back to the top of this page");b.textContent="↑";b.hidden=true;
+    b.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});document.body.appendChild(b);
+    window.addEventListener("scroll",()=>{b.hidden=window.scrollY<400},{passive:true});
+    $$("[data-print]").forEach(x=>x.addEventListener("click",()=>window.print()));
+  });
+  window.SAW=Object.assign(window.SAW||{},{show,ct});
+})();
+
+/* SAW toolkit: builds the Help A–Z index from every [id] heading/term inside #help, plus HELPK entries; live search filter. */
+(function(){
+  function build(){
+    const idx=document.getElementById("hxIndex");if(!idx)return;
+    const items=[];
+    document.querySelectorAll("#help h3, #help dt[id]").forEach(h=>{const id=h.id||h.closest("[id]").id;items.push({l:h.textContent.trim(),id})});
+    Object.entries(window.HELPK||{}).forEach(([k,v])=>{if(v&&v.t&&v.a)items.push({l:v.t,id:v.a})});
+    const seen=new Set();const list=items.filter(i=>{const k=i.l.toLowerCase()+"|"+i.id;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.l.localeCompare(b.l));
+    idx.innerHTML=list.map(i=>`<a href="#${i.id}">${i.l.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</a>`).join("");
+    const s=document.getElementById("hxSearch");
+    if(s)s.addEventListener("input",()=>{const q=s.value.toLowerCase();idx.querySelectorAll("a").forEach(a=>a.hidden=q&&!a.textContent.toLowerCase().includes(q))});
+  }
+  document.addEventListener("DOMContentLoaded",build);
+})();
+
+/* SAW toolkit (optional, Standard+ tiers): small offline data helpers.
+   - SAW.prefs: per-browser settings in localStorage (filters, last view). Never store private or sensitive data here.
+   - SAW.download / exportJSON / importJSON / exportCSV: hand files to and from the user. No network.
+   - SAW.folder: File System Access data folder (Edge/Chrome), handle remembered in IndexedDB. Pattern from
+     Edge asks for one click to re-grant each session. */
+(function(){
+  const KEY=(document.body&&document.body.dataset.app||"saw").replace(/\W+/g,"-")+":prefs";
+  const prefs={get(k,d){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");return k in o?o[k]:d}catch(e){return d}},
+    set(k,v){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");o[k]=v;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}};
+  function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"application/octet-stream"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+  const csvCell=v=>{v=v==null?"":String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  function exportCSV(name,rows,cols){cols=cols||Object.keys(rows[0]||{});download(name,"\ufeff"+[cols.map(csvCell).join(",")].concat(rows.map(r=>cols.map(c=>csvCell(r[c])).join(","))).join("\r\n"),"text/csv")}
+  function tableToCSV(table,name){const rows=[...table.rows].map(r=>[...r.cells].map(c=>csvCell(c.innerText.trim())).join(","));download(name||"table.csv","\ufeff"+rows.join("\r\n"),"text/csv")}
+  const exportJSON=(name,obj)=>download(name,JSON.stringify(obj,null,2),"application/json");
+  function importJSON(){return new Promise((res,rej)=>{const i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=()=>{const f=i.files[0];if(!f)return rej(new Error("No file"));f.text().then(t=>res(JSON.parse(t))).catch(rej)};i.click()})}
+  const idb=(mode,fn)=>new Promise((res,rej)=>{const r=indexedDB.open("saw-handles",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>{const tx=r.result.transaction("h",mode);const q=fn(tx.objectStore("h"));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)};r.onerror=()=>rej(r.error)});
+  const folder={
+    supported:()=>"showDirectoryPicker" in window,
+    async pick(){const h=await window.showDirectoryPicker({mode:"readwrite"});await idb("readwrite",s=>s.put(h,KEY));return h},
+    async reconnect(){const h=await idb("readonly",s=>s.get(KEY));if(!h)return null;if(await h.queryPermission({mode:"readwrite"})==="granted"||await h.requestPermission({mode:"readwrite"})==="granted")return h;return null},
+    async read(h,name){try{return await (await (await h.getFileHandle(name)).getFile()).text()}catch(e){return null}},
+    async write(h,name,text){const old=await folder.read(h,name);if(old!=null){const b=await h.getDirectoryHandle("backups",{create:true});const st=new Date().toISOString().replace(/[:.]/g,"-");const w0=await (await b.getFileHandle(name+"."+st+".bak",{create:true})).createWritable();await w0.write(old);await w0.close()}
+      const w=await (await h.getFileHandle(name,{create:true})).createWritable();await w.write(text);await w.close()}   /* backs up before overwrite */
+  };
+  /* Level 2 (portable): one documented, versioned JSON file holds the complete user state.
+     Envelope: {format:"saw:<app>", version:<int>, exported:<ISO time>, exportedCT:<text>, data:{...}}.
+     Document the data fields in the page's Help > About & data format section. */
+  const FORMAT="saw:"+KEY.replace(/:prefs$/,"");
+  function exportState(data,version){const now=new Date();exportJSON(FORMAT.replace(/^saw:/,"")+"-data-"+now.toISOString().slice(0,10)+".json",
+    {format:FORMAT,version:version||1,exported:now.toISOString(),exportedCT:(window.SAW&&SAW.ct?SAW.ct(now):""),data})}
+  async function importState(maxVersion,migrate){const o=await importJSON();
+    if(!o||o.format!==FORMAT)throw new Error("This file is not a "+FORMAT+" export.");
+    if((o.version||1)>(maxVersion||1))throw new Error("This export is from a newer version ("+o.version+"). Update the page first.");
+    return migrate?migrate(o.data,o.version||1):o.data}
+  window.SAW=Object.assign(window.SAW||{},{prefs,download,exportCSV,tableToCSV,exportJSON,importJSON,exportState,importState,folder});
+})();
+
+document.addEventListener("DOMContentLoaded",()=>{document.getElementById("csvBtn").onclick=()=>SAW.tableToCSV(document.getElementById("t1"),"sample-table.csv")});
+</script>
+</body>
+</html>

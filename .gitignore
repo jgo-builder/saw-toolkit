@@ -1,0 +1,44 @@
+# Data files and exports
+data/
+exports/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+!package.json
+!package-lock.json
+!*.example.json
+*.jsonl
+*.parquet
+*.db
+*.sqlite
+*.pdf
+
+# Local config and secrets
+config.json
+.env
+.env.*
+!.env.example
+private_terms.txt
+*.pem
+*.key
+
+# QA output and build backups
+qa/out/
+*.bak-*
+shots/
+*.png
+*.mp4
+
+# Fonts and brand assets (bring your own; keep licensed files out)
+*.otf
+*.ttf
+*.woff
+*.woff2
+
+# Caches
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

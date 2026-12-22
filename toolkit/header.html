@@ -1,0 +1,18 @@
+<!-- SAW toolkit: brand bar + nav + footer. The logo is a neutral inline SVG mark; swap in your own logo if you have one. -->
+<header class="brandbar">
+  <svg class="logo" viewBox="0 0 56 56" role="img" aria-label="Logo placeholder" xmlns="http://www.w3.org/2000/svg"><rect width="56" height="56" rx="10" fill="#0f4c5c"/><rect x="12" y="12" width="24" height="32" rx="2" fill="#f4f6f7"/><path d="M36 16h8l-4 5 4 5-4 5 4 5h-8z" fill="#e07a3d"/><rect x="16" y="18" width="14" height="2.5" rx="1" fill="#0f4c5c"/><rect x="16" y="24" width="10" height="2.5" rx="1" fill="#0f4c5c"/><rect x="16" y="30" width="12" height="2.5" rx="1" fill="#0f4c5c"/></svg>
+  <div class="app">{{TITLE}}<small>{{SUBTITLE}}</small></div>
+  <div class="right">Data: {{DATE_RANGE}} · Generated <span data-ct-now></span></div>
+</header>
+<nav id="topnav" aria-label="Main">
+  <a href="#home">Home</a>
+  <!-- more sections here -->
+  <span class="sp"></span>
+  <button type="button" data-print>PRINT CURRENT VIEW</button>
+  <a href="#help">Help</a>
+</nav>
+<!-- footer goes at the end of <body> -->
+<footer>
+  <span><b>{{ORG}}</b> · {{SUBTITLE}} · {{TITLE}}</span>
+  <span>v{{VERSION}} · built {{BUILD_CT}}</span>
+</footer>

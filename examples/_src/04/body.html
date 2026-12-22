@@ -1,0 +1,17 @@
+<div id=filterbar role=region aria-label="Search and filters">
+ <div class=grow><label for=q class=sr>Search people</label><input id=q type=search placeholder="Search name, title, role or extension" autocomplete=off></div>
+ <span class="muted sitelbl" style="font-weight:700">Sites</span>
+ <button type=button class=chip data-site="North" aria-pressed=true>North</button>
+ <button type=button class=chip data-site="Central" aria-pressed=true>Central</button>
+ <button type=button class=chip data-site="South" aria-pressed=true>South</button>
+ <label for=roleSel class=sr>Role</label><select id=roleSel><option value="">All roles</option></select>
+ <button type=button class=sm id=fReset>Reset</button>
+ <span class=fcount id=fCount aria-live=polite></span>
+</div>
+<section id=dir data-t="Directory"><h1>1 · Directory</h1><p class=desc>Everyone at the three sites. Search, tap a site, or pick a role. Hover or tap a role for what it means.</p>
+ <div class="card toc"><h3>Contents</h3><ol><li><a href="#dir">Directory</a></li><li><a href="#north">North site sheet</a></li><li><a href="#central">Central site sheet</a></li><li><a href="#south">South site sheet</a></li><li><a href="#h-gl">Glossary of roles</a></li><li><a href="#help">Help &amp; Guide A–Z</a></li></ol></div>
+ <div class=card><div class=row style="justify-content:flex-end"><button type=button class=sm data-csv=dirT data-name=directory>Export CSV</button></div><div class=tw><table id=dirT></table></div></div>
+</section>
+<section id=north data-t="North site sheet" class=sitepage></section>
+<section id=central data-t="Central site sheet" class=sitepage></section>
+<section id=south data-t="South site sheet" class=sitepage></section>

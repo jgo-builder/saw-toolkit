@@ -1,0 +1,32 @@
+<div class=card><h3 id=h-what>What it does</h3><p>This tracker keeps a small team's attendance in one offline file: who is out today, a two-week schedule, PTO and call-outs, rolling points, notes, corrective actions and a heat calendar. All 25 people and three sites (North, Central, South).</p></div>
+<div class=card><h3 id=h-quick>Quick start</h3><ol><li>Double-click the file. Example records are loaded and "today" is Tue Dec 1, 2026.</li><li>Read the <b>Dashboard</b>: today's alerts, who is out and coverage.</li><li>Tap the <b>Sites</b> chips to focus on one site; every view follows.</li><li>Hover or tap any underlined word or column for its definition.</li><li><b>Log event</b> to add a PTO day or call-out; points update at once.</li><li>Open <b>Heat calendar</b> to spot busy days, and <b>Suggestions</b> to fill gaps.</li><li>To use it for real: <b>Admin → Setup wizard</b>, then <b>Help → About → Clear example records</b>.</li></ol></div>
+<div class=card><h3 id=h-views>Each view</h3><dl class=gl>
+<dt id=v-dash>Dashboard view</dt><dd>Tiles for scheduled, out, coverage gaps and people at a points level; today's alerts; who is out; the next 7 days.</dd>
+<dt id=v-out>Who's out view</dt><dd>Pick any date. People out are grouped by site with their code, and each site shows coverage against its minimum.</dd>
+<dt id=v-log>Log event view</dt><dd>Person, date, code, hours and a note. Warns before saving a likely duplicate (same person, date and code).</dd>
+<dt id=v-hist>Event history view</dt><dd>Every event with search, code filter, sort and CSV export.</dd>
+<dt id=v-gallery>Event gallery view</dt><dd>Recent events as cards, easy to scan on a phone.</dd>
+<dt id=v-notes>Notes view</dt><dd>Recognition, coaching and check-in notes per person.</dd>
+<dt id=v-ca>Corrective actions view</dt><dd>People at or above a points level, the suggested step, and a button to record it with a reason.</dd>
+<dt id=v-person>Person report view</dt><dd>One person's rolling points, events, notes and actions; prints on one page.</dd>
+<dt id=v-sched>Schedule view</dt><dd>The two-week grid with absences marked, plus CSV/Excel import with a preview.</dd>
+<dt id=v-sugg>Suggestions view</dt><dd>Coverage gaps with people who are off that day at the same site, and floats.</dd>
+<dt id=v-ana>Staffing &amp; leave view</dt><dd>Events by code, hours out by site and daily coverage.</dd>
+<dt id=v-heat>Heat calendar view</dt><dd>13 weeks × 7 days, shaded by how many people were out.</dd>
+<dt id=v-setup>Setup wizard view</dt><dd>Sites, people, points rules and data folder, in order, resumable.</dd></dl></div>
+<div class=card><h3 id=h-how>How it works</h3><p>This table is generated from the same <code>RULES</code> object the code uses.</p><div class=tw><table id=rulesHelp></table></div><p><b>Rolling points</b> add up every event in the 90 days up to "today". An event older than 90 days drops off on its own.</p><p><b>Coverage</b> = people scheduled at a site that day minus people out, compared with the site minimum in People &amp; sites.</p></div>
+<div class=card><h3 id=h-faq>FAQ</h3><dl class=gl><dt>Is this real data?</dt><dd>No. Every name, site and event is fictional.</dd><dt>Can points be removed?</dt><dd>They expire after 90 days. To fix a mistake, delete or Undo the event; the audit log keeps the history.</dd><dt>Does protected leave count?</dt><dd>No. Codes with 0 points (PTO, PL, TR) never add points.</dd><dt>Can my manager see this?</dt><dd>Only if you send them the file and your data (Export JSON). Nothing leaves your computer on its own.</dd></dl></div>
+<div class=card><h3 id=h-gl>Glossary</h3><dl class=gl>
+<dt id=g-points>Rolling points</dt><dd>Sum of event points in the last 90 days. Example: a call-out (1) plus two lates (0.5 each) = 2 points.</dd>
+<dt id=g-level>Points level</dt><dd>3 points = Coaching, 5 = Written notice, 7 = Final review. Example: 5.5 points → Written notice.</dd>
+<dt id=g-coverage>Coverage</dt><dd>Scheduled minus out, against the site minimum. Example: North has 8 scheduled, 2 out, minimum 6 → covered.</dd>
+<dt id=g-gap>Coverage gap</dt><dd>A site and day where coverage is below the minimum.</dd>
+<dt id=g-float>Float</dt><dd>A team member who can work at any site.</dd>
+<dt id=g-PTO>PTO</dt><dd>Paid time off, planned ahead. 0 points.</dd>
+<dt id=g-CO>CO (call-out)</dt><dd>Unplanned absence reported before the shift. 1 point.</dd>
+<dt id=g-LT>LT (late)</dt><dd>Arrived more than 7 minutes after shift start. 0.5 point.</dd>
+<dt id=g-LE>LE (left early)</dt><dd>Left more than 30 minutes before shift end without approval. 0.5 point.</dd>
+<dt id=g-NS>NS (no-show)</dt><dd>Missed a shift without calling. 3 points.</dd>
+<dt id=g-PL>PL (protected leave)</dt><dd>Approved leave that never counts. 0 points.</dd>
+<dt id=g-TR>TR (training)</dt><dd>Scheduled training away from the floor. 0 points.</dd>
+<dt id=g-shift>Shift</dt><dd>D = day shift, E = evening shift.</dd></dl></div>

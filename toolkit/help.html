@@ -1,0 +1,25 @@
+<!-- SAW toolkit: Help & Guide A–Z section (Attendance Tracker model). One combined help page; every "?" link and keyword points into it.
+     Put <a class="q" href="#h-topic" aria-label="Help: topic">?</a> next to card titles. Glossary terms: <a class="gl" href="#g-term">term</a>. -->
+<section id="help" data-t="Help &amp; Guide A–Z">
+  <div class="card doc" id="hxTop">
+    <h2>Help &amp; Guide A–Z</h2>
+    <p class="mut">Everything about this page in one place. Search the index, or click any <b>?</b> or dotted word on the page to jump here.</p>
+    <input type="search" id="hxSearch" placeholder="Search every term, section and menu…" aria-label="Search help" style="width:100%">
+    <div id="hxIndex" class="hxidx"></div>
+  </div>
+  <div class="card doc" id="h-start"><h3>Quick start</h3><p>What this page is for, where the data comes from (date range only, no internal file paths on shareable pages), and the 3 things most people do first.</p></div>
+  <div class="card doc" id="h-how"><h3>How it works</h3><p>Rules, calculations and definitions, written as: what it tells you → how it is calculated → what to do / caveats. Include a worked example.</p></div>
+  <div class="card doc" id="h-guide"><h3>Guide, screen by screen</h3><p>One entry per screen or menu, with a fake-data screenshot (click to enlarge) when the build tier includes it.</p></div>
+  <div class="card doc" id="glossary"><h3>Glossary</h3>
+    <dl class="gloss">
+      <dt id="g-example">Example term</dt><dd>Definition in plain words. <span class="mut">Worked example: …</span></dd>
+    </dl>
+  </div>
+  <div class="card doc" id="h-about"><h3>About &amp; version history</h3><p>Version, build time, and release notes, newest first.</p></div>
+</section>
+<style>
+.hxidx{columns:3 220px;margin-top:10px;font-size:14px}.hxidx a{display:block;padding:2px 0;break-inside:avoid}
+.gloss dt{font-weight:700;margin-top:10px}.gloss dt:target,.card:target{outline:3px solid var(--orange);outline-offset:2px}
+a.q{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--b);font-size:13px;font-weight:700;text-decoration:none;margin-left:6px}
+a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+</style>

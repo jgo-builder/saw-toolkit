@@ -1,0 +1,9 @@
+/* SAW toolkit: tables (sizes at the readability floor) */
+.tw{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #eeeaea;vertical-align:top}
+th{background:#f7f2f3;font-size:13.5px;font-weight:700;color:#5a4a4d;position:sticky;top:var(--stick,0px);z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#fcf8f8}tr.tot td{font-weight:700;background:#faf6f6;border-top:2px solid #e5dcdd}
+th[data-sort]{cursor:pointer;white-space:nowrap}th[data-sort]:hover{color:var(--b)}
+th[data-dir=asc]::after{content:" ▲";font-size:10px}th[data-dir=desc]::after{content:" ▼";font-size:10px}
