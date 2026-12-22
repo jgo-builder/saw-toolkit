@@ -40,6 +40,12 @@ Use `--level 2` for an app that exports and imports its data, or `--level 3` for
 
 Everything here uses neutral placeholder branding ("Your Organization") and a simple drawn logo. Swap in your own organization's name, colors and logo. Please only use logos and fonts you have the right to use.
 
+## Full apps built with SAW Toolkit
+
+- [pharmacy-dashboard-demo](https://github.com/jgo-builder/pharmacy-dashboard-demo): a multi-page offline operations dashboard with KPI tiles, charts, filters and review pages, using fake sample data.
+- [attendance-tracker](https://github.com/jgo-builder/attendance-tracker): staff attendance tracking with points, warning levels, PTO and backups.
+- [expense-mileage-builder](https://github.com/jgo-builder/expense-mileage-builder): mileage and expense reimbursement forms with receipts, signatures and PDF output.
+
 ## Privacy
 
 SAWs run entirely on your device and send nothing anywhere. Still, be careful what you put inside a file you plan to share: don't include private personal, patient or customer data, passwords or internal links.
